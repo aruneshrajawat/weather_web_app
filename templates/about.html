@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Weather Pro Advanced</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-auto">
+    <!-- Dynamic Background -->
+    <div class="bg-video-container">
+        <div class="bg-video"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Particle System -->
+    <div class="particle-system" id="particleSystem"></div>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <span class="logo-text">Weather Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link" data-text="Home">Home</a></li>
+                <li><a href="/about" class="nav-link active" data-text="About">About</a></li>
+                <li><a href="/contact" class="nav-link" data-text="Contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="control-btn theme-toggle" onclick="cycleTheme()" title="Theme">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="current-weather-card">
+                <div class="hero-section">
+                    <h1 class="hero-title">
+                        <span class="title-icon">ℹ️</span>
+                        <span class="title-text">About Weather Pro</span>
+                        <span class="title-subtitle">Advanced Meteorological Intelligence Platform</span>
+                    </h1>
+                </div>
+
+                <!-- Creator Showcase -->
+                <div class="creator-showcase">
+                    <div class="creator-card">
+                        <div class="creator-avatar">
+                            <div class="avatar-ring"></div>
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <div class="creator-info">
+                            <h2 class="creator-name">Arunesh Singh Rajawat</h2>
+                            <p class="creator-title">Lead Developer & Weather Technology Architect</p>
+                            <div class="creator-badges">
+                                <span class="badge badge-primary">Python Expert</span>
+                                <span class="badge badge-secondary">Flask Specialist</span>
+                                <span class="badge badge-accent">UI/UX Designer</span>
+                                <span class="badge badge-glow">Innovation Leader</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Statement -->
+                <div class="mission-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-rocket"></i>
+                            Our Mission
+                        </h3>
+                    </div>
+                    <div class="mission-content">
+                        <p class="mission-text">
+                            This advanced Weather App is created by <strong>Arunesh Singh Rajawat</strong>, 
+                            designed for precise weather tracking with a futuristic interface and seamless experience. 
+                            Our platform combines cutting-edge meteorological data with an intuitive, 
+                            visually stunning interface that makes weather monitoring both informative and enjoyable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technology Features -->
+                <div class="tech-features">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-microchip"></i>
+                            Advanced Technology Stack
+                        </h3>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-metric="realtime">
+                            <div class="metric-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Real-time Data</span>
+                                <span class="metric-value">Live Weather Intelligence</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="forecast">
+                            <div class="metric-icon">
+                                <i class="fas fa-calendar-days"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">5-Day Forecast</span>
+                                <span class="metric-value">Extended Predictions</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="ui">
+                            <div class="metric-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Futuristic UI</span>
+                                <span class="metric-value">3D Glassmorphism Design</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 98%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="responsive">
+                            <div class="metric-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Responsive</span>
+                                <span class="metric-value">All Device Compatible</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="ai">
+                            <div class="metric-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">AI-Enhanced</span>
+                                <span class="metric-value">Smart City Search</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="performance">
+                            <div class="metric-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Performance</span>
+                                <span class="metric-value">Lightning Fast</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: 96%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Innovation Highlights -->
+                <div class="innovation-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-star"></i>
+                            Innovation Highlights
+                        </h3>
+                    </div>
+                    <div class="innovation-grid">
+                        <div class="innovation-card">
+                            <div class="innovation-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <h4>3D Weather Visualization</h4>
+                            <p>Interactive 3D weather icons with realistic animations and particle effects</p>
+                        </div>
+                        <div class="innovation-card">
+                            <div class="innovation-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h4>Auto-Refresh System</h4>
+                            <p>Intelligent background updates every 15 minutes with offline mode support</p>
+                        </div>
+                        <div class="innovation-card">
+                            <div class="innovation-icon">
+                                <i class="fas fa-adjust"></i>
+                            </div>
+                            <h4>Adaptive Themes</h4>
+                            <p>Light, Dark, and Auto modes with system preference detection</p>
+                        </div>
+                        <div class="innovation-card">
+                            <div class="innovation-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <h4>Dynamic Temperature Colors</h4>
+                            <p>Temperature-based color transitions from cold blue to hot red</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <style>
+        .creator-showcase {
+            margin-bottom: 3rem;
+        }
+        
+        .creator-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-3d);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .creator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: var(--transition);
+        }
+        
+        .creator-card:hover::before {
+            left: 100%;
+        }
+        
+        .creator-avatar {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .avatar-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: avatar-rotate 10s linear infinite;
+        }
+        
+        @keyframes avatar-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .creator-avatar i {
+            font-size: 4rem;
+            color: var(--accent);
+            z-index: 2;
+        }
+        
+        .creator-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .creator-title {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .creator-badges {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .badge-primary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+        }
+        
+        .badge-secondary {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+        }
+        
+        .badge-accent {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+        }
+        
+        .badge-glow {
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            color: #2d3436;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        
+        .badge:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .mission-section, .tech-features, .innovation-section {
+            margin-bottom: 3rem;
+        }
+        
+        .mission-content {
+            padding: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+        
+        .mission-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .innovation-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .innovation-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 80px rgba(0, 212, 255, 0.3);
+            border-color: var(--accent);
+        }
+        
+        .innovation-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            animation: innovation-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes innovation-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .innovation-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .innovation-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .creator-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .creator-badges {
+                justify-content: center;
+            }
+            
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

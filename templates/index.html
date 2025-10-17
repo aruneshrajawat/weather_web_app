@@ -1,92 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>⚡ Weather App</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background-size: cover;
-      background-position: center;
-      transition: background-image 1s ease-in-out;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .weather-box {
-      background: rgba(0, 0, 0, 0.6);
-      color: white;
-      padding: 30px;
-      border-radius: 20px;
-      text-align: center;
-      width: 350px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
-      animation: glow 2s infinite alternate;
-      backdrop-filter: blur(6px);
-    }
-
-    @keyframes glow {
-      from { box-shadow: 0 0 10px #00ffff; }
-      to { box-shadow: 0 0 20px #00ffff; }
-    }
-
-    input[type="text"] {
-      padding: 10px;
-      width: 160px;
-      border-radius: 5px;
-      border: none;
-      margin-right: 10px;
-    }
-
-    button {
-      padding: 10px;
-      border: none;
-      border-radius: 5px;
-      font-weight: bold;
-      cursor: pointer;
-      background-color: #ffffff;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background-color: #ddd;
-    }
-
-    .info {
-      margin-top: 20px;
-      font-size: 16px;
-    }
-
-    .city {
-      font-size: 22px;
-      font-weight: bold;
-      margin-top: 15px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Pro - Advanced Futuristic Weather App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body data-weather="{{ weather.description if weather else '' }}">
-  <div class="weather-box">
-    <h1>⚡ Weather App</h1>
-    <form action="/" method="post">
-      <input type="text" name="city" placeholder="Enter city" required />
-      <button type="submit">Check</button>
-    </form>
+<body class="theme-auto" data-weather="{{ weather_data.current.main if weather_data else 'clear' }}">
+    <!-- Dynamic Background Video/Animation -->
+    <div class="bg-video-container">
+        <div class="bg-video" id="bgVideo"></div>
+        <div class="bg-overlay"></div>
+    </div>
 
-    {% if weather %}
-      <div class="city">{{ city }}</div>
-      <div class="info">
-        <p>🌡️ Temperature: {{ weather.temp }} ℃</p>
-        <p>🌈 Weather: {{ weather.description }}</p>
-        <p>💧 Humidity: {{ weather.humidity }}%</p>
-      </div>
-    {% endif %}
-  </div>
+    <!-- Particle System -->
+    <div class="particle-system" id="particleSystem"></div>
 
-  <!-- ✅ External JS -->
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <span class="logo-text">Weather Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link active" data-text="Home">Home</a></li>
+                <li><a href="/about" class="nav-link" data-text="About">About</a></li>
+                <li><a href="/contact" class="nav-link" data-text="Contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="control-btn theme-toggle" onclick="cycleTheme()" title="Theme">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <button class="control-btn location-btn" onclick="getCurrentLocation()" title="Location">
+                    <i class="fas fa-location-dot"></i>
+                </button>
+                <button class="control-btn refresh-btn" onclick="refreshWeather()" title="Refresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    <span class="title-icon">⚡</span>
+                    <span class="title-text">Weather Pro</span>
+                    <span class="title-subtitle">Advanced Meteorological Intelligence</span>
+                </h1>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <form class="search-form" method="post" onsubmit="handleSearch(event)">
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" name="city" class="search-input" 
+                                   placeholder="Search for any city worldwide..." 
+                                   autocomplete="off" oninput="handleCitySearch(this.value)" required>
+                            <div class="search-suggestions" id="suggestions"></div>
+                        </div>
+                        <button type="submit" class="search-btn">
+                            <span class="btn-content">
+                                <i class="fas fa-arrow-right btn-icon"></i>
+                                <span class="btn-text">Search</span>
+                            </span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading-container" id="loadingContainer" style="display: none;">
+                <div class="loading-animation">
+                    <div class="loading-sphere"></div>
+                    <div class="loading-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                </div>
+                <p class="loading-text">Analyzing atmospheric conditions...</p>
+            </div>
+
+            <!-- Error Message -->
+            {% if error %}
+            <div class="error-message">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="error-content">
+                    <h3>Weather Data Unavailable</h3>
+                    <p>{{ error }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Weather Results -->
+            {% if weather_data %}
+            <div class="weather-results">
+                <!-- Current Weather Card -->
+                <div class="current-weather-card">
+                    <div class="weather-header">
+                        <div class="location-info">
+                            <h2 class="city-name">
+                                <i class="fas fa-map-marker-alt location-icon"></i>
+                                <span>{{ city }}, {{ weather_data.current.country }}</span>
+                            </h2>
+                            <p class="current-time" id="currentTime"></p>
+                            <div class="weather-status">
+                                <span class="status-indicator online"></span>
+                                <span class="status-text">Live Data</span>
+                            </div>
+                        </div>
+                        <div class="weather-icon-3d">
+                            <div class="icon-container" data-weather="{{ weather_data.current.main }}">
+                                <img src="https://openweathermap.org/img/wn/{{ weather_data.current.icon }}@4x.png" 
+                                     alt="{{ weather_data.current.description }}" class="weather-img">
+                                <div class="icon-effects"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="temperature-display">
+                        <div class="main-temperature" data-temp="{{ weather_data.current.temp }}">
+                            <span class="temp-value">{{ weather_data.current.temp }}</span>
+                            <span class="temp-unit">°C</span>
+                            <div class="temp-gradient"></div>
+                        </div>
+                        <div class="temp-details">
+                            <p class="weather-description">{{ weather_data.current.description.title() }}</p>
+                            <p class="feels-like">Feels like <span class="feels-temp">{{ weather_data.current.feels_like }}°C</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Weather Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-metric="humidity">
+                            <div class="metric-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Humidity</span>
+                                <span class="metric-value">{{ weather_data.current.humidity }}%</span>
+                                <div class="metric-bar">
+                                    <div class="bar-fill" style="width: {{ weather_data.current.humidity }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="pressure">
+                            <div class="metric-icon">
+                                <i class="fas fa-gauge-high"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Pressure</span>
+                                <span class="metric-value">{{ weather_data.current.pressure }} hPa</span>
+                                <div class="metric-indicator"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="wind">
+                            <div class="metric-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Wind Speed</span>
+                                <span class="metric-value">{{ weather_data.current.wind_speed }} km/h</span>
+                                <div class="wind-direction" style="transform: rotate({{ weather_data.current.wind_deg }}deg)">
+                                    <i class="fas fa-location-arrow"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="visibility">
+                            <div class="metric-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Visibility</span>
+                                <span class="metric-value">{{ weather_data.current.visibility }} km</span>
+                                <div class="visibility-indicator"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="sunrise">
+                            <div class="metric-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Sunrise</span>
+                                <span class="metric-value">{{ weather_data.current.sunrise }}</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-metric="sunset">
+                            <div class="metric-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Sunset</span>
+                                <span class="metric-value">{{ weather_data.current.sunset }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Day Forecast Carousel -->
+                {% if weather_data.forecast %}
+                <div class="forecast-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-calendar-days"></i>
+                            5-Day Forecast
+                        </h3>
+                        <div class="carousel-controls">
+                            <button class="carousel-btn prev" onclick="scrollForecast(-1)">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="carousel-btn next" onclick="scrollForecast(1)">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="forecast-carousel">
+                        <div class="forecast-track" id="forecastTrack">
+                            {% for day in weather_data.forecast %}
+                            <div class="forecast-card">
+                                <div class="forecast-date">{{ day.date }}</div>
+                                <div class="forecast-icon">
+                                    <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" 
+                                         alt="{{ day.description }}" class="forecast-img">
+                                </div>
+                                <div class="forecast-temps">
+                                    <span class="temp-high">{{ "%.0f"|format(day.temp_max) }}°</span>
+                                    <div class="temp-bar">
+                                        <div class="temp-range"></div>
+                                    </div>
+                                    <span class="temp-low">{{ "%.0f"|format(day.temp_min) }}°</span>
+                                </div>
+                                <div class="forecast-desc">{{ day.description.title() }}</div>
+                                <div class="forecast-humidity">
+                                    <i class="fas fa-tint"></i>
+                                    <span>{{ day.humidity }}%</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Auto-refresh indicator -->
+    <div class="refresh-indicator" id="refreshIndicator">
+        <div class="refresh-progress"></div>
+        <span class="refresh-text">Auto-refreshing in <span id="refreshTimer">15:00</span></span>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

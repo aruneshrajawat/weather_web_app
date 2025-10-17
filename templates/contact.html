@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Weather Pro Advanced</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-auto">
+    <!-- Dynamic Background -->
+    <div class="bg-video-container">
+        <div class="bg-video"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Particle System -->
+    <div class="particle-system" id="particleSystem"></div>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <span class="logo-text">Weather Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link" data-text="Home">Home</a></li>
+                <li><a href="/about" class="nav-link" data-text="About">About</a></li>
+                <li><a href="/contact" class="nav-link active" data-text="Contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="control-btn theme-toggle" onclick="cycleTheme()" title="Theme">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="current-weather-card">
+                <div class="hero-section">
+                    <h1 class="hero-title">
+                        <span class="title-icon">📡</span>
+                        <span class="title-text">Contact Mission Control</span>
+                        <span class="title-subtitle">Connect with our Weather Intelligence Team</span>
+                    </h1>
+                </div>
+
+                <!-- Contact Methods -->
+                <div class="contact-methods">
+                    <div class="contact-grid">
+                        <div class="contact-card phone-card">
+                            <div class="contact-header">
+                                <div class="contact-icon-3d">
+                                    <div class="icon-ring"></div>
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h3>Direct Communication</h3>
+                                <p class="contact-subtitle">Instant voice connection</p>
+                            </div>
+                            <div class="contact-details">
+                                <a href="tel:8381852130" class="contact-link">
+                                    <span class="contact-number">📞 8381852130</span>
+                                    <div class="link-glow"></div>
+                                </a>
+                                <p class="contact-description">
+                                    Reach out directly for immediate assistance, technical support, 
+                                    or urgent weather-related inquiries. Our communication channel 
+                                    is optimized for real-time problem resolution.
+                                </p>
+                                <div class="contact-status">
+                                    <div class="status-indicator online"></div>
+                                    <span>Available for Support</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-card email-card">
+                            <div class="contact-header">
+                                <div class="contact-icon-3d">
+                                    <div class="icon-ring"></div>
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3>Digital Transmission</h3>
+                                <p class="contact-subtitle">Secure message protocol</p>
+                            </div>
+                            <div class="contact-details">
+                                <a href="mailto:aruneshsinghrajawat@gmail.com" class="contact-link">
+                                    <span class="contact-email">📧 aruneshsinghrajawat@gmail.com</span>
+                                    <div class="link-glow"></div>
+                                </a>
+                                <p class="contact-description">
+                                    Send detailed feedback, feature requests, bug reports, or technical 
+                                    documentation. Our advanced message processing system ensures 
+                                    responses within 24 hours.
+                                </p>
+                                <div class="contact-status">
+                                    <div class="status-indicator online"></div>
+                                    <span>Message System Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communication Hub -->
+                <div class="communication-hub">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-satellite"></i>
+                            Communication Hub
+                        </h3>
+                    </div>
+                    <div class="hub-content">
+                        <div class="hub-message">
+                            <div class="message-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="message-content">
+                                <h4>Mission Control Ready</h4>
+                                <p>
+                                    Our advanced weather intelligence team values your input and feedback. 
+                                    Whether you're reporting system anomalies, suggesting feature enhancements, 
+                                    or seeking technical assistance, we're equipped to provide comprehensive support 
+                                    for your weather monitoring needs.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Support Categories -->
+                        <div class="support-categories">
+                            <h4 class="categories-title">Support Mission Types</h4>
+                            <div class="metrics-grid">
+                                <div class="metric-card" data-metric="bugs">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <span class="metric-label">System Anomalies</span>
+                                        <span class="metric-value">Bug Reports & Fixes</span>
+                                    </div>
+                                </div>
+
+                                <div class="metric-card" data-metric="features">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <span class="metric-label">Feature Requests</span>
+                                        <span class="metric-value">Enhancement Proposals</span>
+                                    </div>
+                                </div>
+
+                                <div class="metric-card" data-metric="support">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <span class="metric-label">Technical Support</span>
+                                        <span class="metric-value">Expert Assistance</span>
+                                    </div>
+                                </div>
+
+                                <div class="metric-card" data-metric="partnership">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    <div class="metric-content">
+                                        <span class="metric-label">Partnerships</span>
+                                        <span class="metric-value">Collaboration Opportunities</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <i class="fas fa-rocket"></i>
+                            Quick Launch Actions
+                        </h3>
+                    </div>
+                    <div class="action-grid">
+                        <a href="mailto:aruneshsinghrajawat@gmail.com?subject=Weather Pro - Feature Request" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Launch Message</h4>
+                                <p>Send instant feedback</p>
+                            </div>
+                            <div class="action-glow"></div>
+                        </a>
+
+                        <a href="tel:8381852130" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Initiate Call</h4>
+                                <p>Direct voice connection</p>
+                            </div>
+                            <div class="action-glow"></div>
+                        </a>
+
+                        <a href="mailto:aruneshsinghrajawat@gmail.com?subject=Weather Pro - Bug Report" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="action-content">
+                                <h4>Report Issue</h4>
+                                <p>System anomaly alert</p>
+                            </div>
+                            <div class="action-glow"></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Developer Profile -->
+                <div class="developer-profile">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <div class="avatar-glow"></div>
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h4>Mission Commander</h4>
+                            <h3>Arunesh Singh Rajawat</h3>
+                            <p class="profile-role">Chief Weather Intelligence Officer</p>
+                            <p class="profile-description">
+                                Leading the development of next-generation weather monitoring systems 
+                                with a passion for creating intuitive, powerful, and accessible 
+                                meteorological intelligence platforms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <style>
+        .contact-methods {
+            margin-bottom: 3rem;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-3d);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 100px rgba(0, 212, 255, 0.4);
+            border-color: var(--accent);
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: var(--transition);
+        }
+        
+        .contact-card:hover::before {
+            left: 100%;
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon-3d {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            animation: icon-rotate 8s linear infinite;
+        }
+        
+        @keyframes icon-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .contact-icon-3d i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            z-index: 2;
+        }
+        
+        .contact-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .contact-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .contact-link {
+            display: block;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-link:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--accent-glow);
+        }
+        
+        .link-glow {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+        
+        .contact-link:hover .link-glow {
+            left: 100%;
+        }
+        
+        .contact-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-status {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .communication-hub, .quick-actions-section, .developer-profile {
+            margin-bottom: 3rem;
+        }
+        
+        .hub-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+        
+        .hub-message {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        
+        .message-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+            animation: message-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes message-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .message-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .message-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .categories-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .action-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 80px rgba(0, 212, 255, 0.4);
+            border-color: var(--accent);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .action-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .action-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .action-glow {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+        
+        .action-card:hover .action-glow {
+            left: 100%;
+        }
+        
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-3d);
+        }
+        
+        .profile-avatar {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .avatar-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--accent-glow), transparent);
+            border-radius: 50%;
+            animation: avatar-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes avatar-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .profile-avatar i {
+            font-size: 4rem;
+            color: var(--accent);
+            z-index: 2;
+        }
+        
+        .profile-info h4 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .profile-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .profile-role {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .profile-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hub-message {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
