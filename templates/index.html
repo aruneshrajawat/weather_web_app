@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>⚡ Weather App</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .weather-box {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      animation: glow 2s infinite alternate;
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #00ffff; }
+      to { box-shadow: 0 0 20px #00ffff; }
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 160px;
+      border-radius: 5px;
+      border: none;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ddd;
+    }
+
+    .info {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .city {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body data-weather="{{ weather.description if weather else '' }}">
+  <div class="weather-box">
+    <h1>⚡ Weather App</h1>
+    <form action="/" method="post">
+      <input type="text" name="city" placeholder="Enter city" required />
+      <button type="submit">Check</button>
+    </form>
+
+    {% if weather %}
+      <div class="city">{{ city }}</div>
+      <div class="info">
+        <p>🌡️ Temperature: {{ weather.temp }} ℃</p>
+        <p>🌈 Weather: {{ weather.description }}</p>
+        <p>💧 Humidity: {{ weather.humidity }}%</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ✅ External JS -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
