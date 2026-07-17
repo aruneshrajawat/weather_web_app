@@ -38,7 +38,7 @@ source venv/bin/activate
 python app.py
 ```
 
-Then visit: **http://localhost:8080**
+Then visit: **https://weather-web-app-jade-one.vercel.app**
 
 ## 🛠️ Technical Details
 
